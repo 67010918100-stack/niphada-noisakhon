@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DBIS | Digital Business and Information Systems — คณะการบัญชีและการจัดการ มหาวิทยาลัยมหาสารคาม</title>
+<meta name="description" content="สาขาวิชาระบบธุรกิจดิจิทัลและสารสนเทศ (DBIS) คณะการบัญชีและการจัดการ มหาวิทยาลัยมหาสารคาม จุดตัดของธุรกิจ ระบบสารสนเทศ และปัญญาประดิษฐ์">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBFDFF;
+    --bg-soft:#EDF6FD;
+    --blue-050:#F1F8FE;
+    --blue-100:#DDEFFC;
+    --blue-200:#C3E4FA;
+    --blue-300:#A4D4F5;
+    --blue-500:#6FB3EA;
+    --blue-600:#4C97D6;
+    --blue-700:#2F6FA8;
+    --ink:#1B2A3A;
+    --ink-soft:#546678;
+    --ink-faint:#8AA0B3;
+    --line:#D3E9FA;
+    --white:#FFFFFF;
+    --shadow: 0 20px 45px -25px rgba(47,111,168,0.35);
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --radius-sm: 12px;
+    --font-display:'Bai Jamjuree', 'IBM Plex Sans Thai', sans-serif;
+    --font-body:'IBM Plex Sans Thai', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{margin:0;padding:0;list-style:none;}
+  h1,h2,h3,h4{font-family:var(--font-display);margin:0;font-weight:600;letter-spacing:-0.01em;color:var(--ink);}
+  p{margin:0;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--blue-700);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:7px;height:7px;border-radius:50%;
+    background:var(--blue-500);
+    box-shadow:0 0 0 4px var(--blue-100);
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 26px;
+    border-radius:999px;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    white-space:nowrap;
+  }
+  .btn:focus-visible{outline:3px solid var(--blue-600);outline-offset:3px;}
+  .btn-primary{
+    background:linear-gradient(180deg, var(--blue-500), var(--blue-600));
+    color:#fff;
+    box-shadow:0 14px 30px -12px rgba(76,151,214,.65);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 34px -12px rgba(76,151,214,.75);}
+  .btn-ghost{
+    background:var(--white);
+    color:var(--blue-700);
+    border-color:var(--line);
+  }
+  .btn-ghost:hover{border-color:var(--blue-500);transform:translateY(-2px);}
+
+  /* ---------- Venn mark (signature) ---------- */
+  .mark{position:relative;width:34px;height:30px;flex-shrink:0;}
+  .mark circle{mix-blend-mode:multiply;}
+  .mark .c1{fill:var(--blue-300);}
+  .mark .c2{fill:var(--blue-500);}
+  .mark .c3{fill:#BFE6DD;}
+
+  /* ---------- Official logo ---------- */
+  .logo-badge{
+    width:42px;height:42px;border-radius:12px;flex-shrink:0;
+    overflow:hidden;
+    box-shadow:0 6px 16px -6px rgba(27,42,58,.35);
+  }
+  .logo-badge img{width:100%;height:100%;object-fit:cover;display:block;}
+  .logo-badge.lg{width:120px;height:120px;border-radius:26px;}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,253,255,.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 0;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:18px;}
+  .brand small{display:block;font-family:var(--font-body);font-weight:400;font-size:11.5px;color:var(--ink-soft);letter-spacing:0;}
+  .nav-links{display:flex;align-items:center;gap:34px;}
+  .nav-links a{font-size:14.5px;font-weight:500;color:var(--ink-soft);transition:color .2s;position:relative;}
+  .nav-links a:hover{color:var(--blue-700);}
+  .nav-actions{display:flex;align-items:center;gap:12px;}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;border-radius:2px;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:88px 0 70px;
+    background:
+      radial-gradient(60% 55% at 82% 8%, var(--blue-100) 0%, transparent 60%),
+      radial-gradient(50% 45% at 6% 90%, var(--blue-050) 0%, transparent 65%),
+      var(--bg);
+  }
+  .hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55;}
+  .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;}
+  .hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.12;margin-top:22px;}
+  .hero h1 .accent{color:var(--blue-600);}
+  .hero-sub{margin-top:22px;font-size:17px;color:var(--ink-soft);max-width:52ch;}
+  .hero-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-meta{margin-top:40px;display:flex;gap:28px;flex-wrap:wrap;}
+  .hero-meta div{font-size:13px;color:var(--ink-faint);}
+  .hero-meta strong{display:block;font-family:var(--font-display);font-size:22px;color:var(--ink);font-weight:600;}
+  .hero-card{
+    position:relative;background:var(--white);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    padding:30px;
+    box-shadow:var(--shadow);
+  }
+  .venn-figure{position:relative;width:100%;aspect-ratio:1/0.82;}
+  .venn-figure svg{width:100%;height:100%;}
+  .venn-label{position:absolute;font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--blue-700);background:rgba(255,255,255,.85);padding:3px 9px;border-radius:999px;border:1px solid var(--line);}
+  .venn-l1{top:6%;left:6%;}
+  .venn-l2{top:6%;right:2%;}
+  .venn-l3{bottom:2%;left:38%;}
+  .hero-card-caption{margin-top:14px;font-size:13.5px;color:var(--ink-soft);text-align:center;}
+
+  /* ---------- Ticker ---------- */
+  .ticker-wrap{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white);overflow:hidden;padding:18px 0;}
+  .ticker-track{display:flex;gap:46px;width:max-content;animation:scroll 32s linear infinite;}
+  .ticker-track span{font-family:var(--font-mono);font-size:13.5px;color:var(--ink-soft);white-space:nowrap;display:flex;align-items:center;gap:10px;}
+  .ticker-track span::before{content:'◆';color:var(--blue-400,#9fd0f2);font-size:8px;color:var(--blue-500);}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- Section shell ---------- */
+  section{padding:96px 0;}
+  .section-head{max-width:640px;margin-bottom:52px;}
+  .section-head h2{font-size:clamp(26px,3.2vw,38px);margin-top:16px;}
+  .section-head p{margin-top:14px;color:var(--ink-soft);font-size:16px;}
+  .soft-band{background:var(--bg-soft);}
+
+  /* ---------- About / three pillars ---------- */
+  .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:center;}
+  .pillars{display:flex;flex-direction:column;gap:16px;margin-top:28px;}
+  .pillar-row{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md);}
+  .pillar-dot{width:12px;height:12px;border-radius:50%;margin-top:6px;flex-shrink:0;}
+  .pillar-row h4{font-size:16px;margin-bottom:4px;}
+  .pillar-row p{font-size:14.5px;color:var(--ink-soft);}
+
+  /* ---------- Feature grid ---------- */
+  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .feature-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md);
+    padding:28px;transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--blue-300);}
+  .feature-icon{width:44px;height:44px;border-radius:12px;background:var(--blue-050);display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+  .feature-icon svg{width:22px;height:22px;stroke:var(--blue-700);}
+  .feature-card h3{font-size:17px;margin-bottom:8px;}
+  .feature-card p{font-size:14.5px;color:var(--ink-soft);}
+
+  /* ---------- Curriculum timeline ---------- */
+  .timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .timeline::before{
+    content:'';position:absolute;top:34px;left:6%;right:6%;height:1px;
+    background:repeating-linear-gradient(90deg, var(--blue-300) 0 8px, transparent 8px 16px);
+    z-index:0;
+  }
+  .tl-item{position:relative;z-index:1;}
+  .tl-num{
+    width:68px;height:68px;border-radius:50%;
+    background:var(--white);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:13px;color:var(--blue-700);
+    margin-bottom:18px;box-shadow:var(--shadow);
+  }
+  .tl-num strong{font-family:var(--font-display);font-size:20px;color:var(--ink);margin-right:2px;}
+  .tl-item h4{font-size:16px;margin-bottom:8px;}
+  .tl-item ul{display:flex;flex-direction:column;gap:6px;}
+  .tl-item li{font-size:13.5px;color:var(--ink-soft);padding-left:14px;position:relative;}
+  .tl-item li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--blue-400,var(--blue-500));}
+
+  /* ---------- Careers ---------- */
+  .career-scroller{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .career-card{
+    background:linear-gradient(160deg, var(--white), var(--blue-050));
+    border:1px solid var(--line);border-radius:var(--radius-md);
+    padding:26px;
+  }
+  .career-card .tag{font-family:var(--font-mono);font-size:11.5px;color:var(--blue-700);text-transform:uppercase;letter-spacing:.08em;}
+  .career-card h3{font-size:17px;margin:10px 0 8px;}
+  .career-card p{font-size:14px;color:var(--ink-soft);}
+
+  /* ---------- Stats / highlights ---------- */
+  .stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;text-align:left;}
+  .stat-card{padding:26px 6px;border-top:2px solid var(--blue-300);}
+  .stat-card strong{display:block;font-family:var(--font-display);font-size:clamp(28px,3vw,38px);color:var(--blue-700);}
+  .stat-card span{font-size:13.5px;color:var(--ink-soft);}
+  .stats-note{margin-top:28px;font-size:12.5px;color:var(--ink-faint);font-family:var(--font-mono);}
+
+  /* ---------- Admissions ---------- */
+  .admit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .admit-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md);padding:24px;position:relative;}
+  .admit-card .step{font-family:var(--font-mono);font-size:12px;color:var(--blue-700);}
+  .admit-card h4{margin-top:10px;font-size:15.5px;}
+  .admit-card p{margin-top:6px;font-size:13.5px;color:var(--ink-soft);}
+
+  /* ---------- CTA / contact ---------- */
+  .cta-panel{
+    background:linear-gradient(135deg, var(--blue-600), var(--blue-700));
+    border-radius:var(--radius-lg);
+    padding:56px 48px;
+    color:#fff;
+    display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;
+  }
+  .cta-panel h2{color:#fff;font-size:clamp(24px,3vw,32px);}
+  .cta-panel p{color:rgba(255,255,255,.85);margin-top:12px;font-size:15px;max-width:46ch;}
+  .cta-panel .btn-primary{background:#fff;color:var(--blue-700);box-shadow:none;}
+  .cta-panel .btn-primary:hover{transform:translateY(-2px);}
+  .cta-form{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius-md);padding:22px;}
+  .cta-form .row{display:flex;justify-content:space-between;font-size:13.5px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.18);}
+  .cta-form .row:last-child{border-bottom:none;}
+  .cta-form span:first-child{color:rgba(255,255,255,.7);}
+
+  /* ---------- Footer ---------- */
+  footer{padding:64px 0 40px;border-top:1px solid var(--line);}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;}
+  .footer-brand p{margin-top:14px;font-size:13.5px;color:var(--ink-soft);max-width:32ch;}
+  .footer-col h5{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint);margin-bottom:14px;}
+  .footer-col ul{display:flex;flex-direction:column;gap:9px;}
+  .footer-col a{font-size:14px;color:var(--ink-soft);}
+  .footer-col a:hover{color:var(--blue-700);}
+  .footer-bottom{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-faint);flex-wrap:wrap;gap:10px;}
+
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  [data-reveal].in{opacity:1;transform:translateY(0);}
+
+  @media (max-width: 980px){
+    .hero-inner{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .feature-grid{grid-template-columns:repeat(2,1fr);}
+    .timeline{grid-template-columns:repeat(2,1fr);row-gap:40px;}
+    .timeline::before{display:none;}
+    .career-scroller{grid-template-columns:repeat(2,1fr);}
+    .stats-strip{grid-template-columns:repeat(2,1fr);}
+    .admit-grid{grid-template-columns:repeat(2,1fr);row-gap:20px;}
+    .cta-panel{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;row-gap:30px;}
+  }
+  @media (max-width: 680px){
+    .nav-links{position:fixed;inset:64px 0 0 0;background:var(--bg);flex-direction:column;padding:30px 28px;gap:22px;transform:translateY(-110%);transition:transform .3s ease;border-top:1px solid var(--line);}
+    .nav-links.open{transform:translateY(0);}
+    .nav-toggle{display:block;}
+    .nav-actions .btn-ghost{display:none;}
+    section{padding:64px 0;}
+    .feature-grid{grid-template-columns:1fr;}
+    .timeline{grid-template-columns:1fr;}
+    .career-scroller{grid-template-columns:1fr;}
+    .stats-strip{grid-template-columns:1fr 1fr;}
+    .admit-grid{grid-template-columns:1fr;}
+    .cta-panel{padding:36px 26px;}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .ticker-track{animation:none;}
+    [data-reveal]{opacity:1;transform:none;transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="brand">
+        <span class="logo-badge"><img src="assets/dbis-logo.jpg" alt="ตราสัญลักษณ์สาขา DBIS"></span>
+        <span>DBIS<small>คณะการบัญชีและการจัดการ มมส.</small></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">เกี่ยวกับ DBIS</a></li>
+        <li><a href="#features">จุดเด่น</a></li>
+        <li><a href="#curriculum">หลักสูตร</a></li>
+        <li><a href="#careers">เส้นทางอาชีพ</a></li>
+        <li><a href="#admissions">การรับสมัคร</a></li>
+        <li><a href="#contact">ติดต่อ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#admissions" class="btn btn-ghost">สอบถามหลักสูตร</a>
+        <a href="#admissions" class="btn btn-primary">สมัครเรียน</a>
+        <button class="nav-toggle" id="navToggle" aria-label="เปิดเมนู"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" style="padding-top:88px;">
+    <canvas id="netCanvas"></canvas>
+    <div class="wrap hero-inner">
+      <div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:6px;">
+          <span class="logo-badge" style="width:52px;height:52px;border-radius:14px;"><img src="assets/dbis-logo.jpg" alt="ตราสัญลักษณ์สาขา DBIS"></span>
+          <span class="eyebrow" style="margin:0;">DIGITAL BUSINESS AND INFORMATION SYSTEMS</span>
+        </div>
+        <h1>จุดตัดของ<span class="accent">ธุรกิจ</span> <span class="accent">ระบบสารสนเทศ</span> และ<span class="accent">AI</span> ในหลักสูตรเดียว</h1>
+        <p class="hero-sub">DBIS ปั้นนักวางระบบธุรกิจยุคดิจิทัลที่อ่านข้อมูลเป็น ออกแบบระบบได้ และใช้ปัญญาประดิษฐ์ช่วยตัดสินใจ — เรียนกับของจริง ฝึกกับองค์กรจริง ตั้งแต่ปีแรก</p>
+        <div class="hero-cta">
+          <a href="#admissions" class="btn btn-primary">ดูรอบรับสมัคร</a>
+          <a href="#curriculum" class="btn btn-ghost">ดูโครงสร้างหลักสูตร</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>4 ปี</strong>ปริญญาตรี ภาคปกติ</div>
+          <div><strong>3 เสา</strong>ธุรกิจ · สารสนเทศ · AI</div>
+          <div><strong>มมส.</strong>คณะการบัญชีและการจัดการ</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="venn-figure">
+          <svg viewBox="0 0 320 260" aria-hidden="true">
+            <circle cx="118" cy="105" r="92" fill="var(--blue-300)" opacity="0.75" style="mix-blend-mode:multiply"/>
+            <circle cx="202" cy="105" r="92" fill="var(--blue-500)" opacity="0.65" style="mix-blend-mode:multiply"/>
+            <circle cx="160" cy="180" r="92" fill="#BFE6DD" opacity="0.75" style="mix-blend-mode:multiply"/>
+            <text x="160" y="130" text-anchor="middle" font-family="Bai Jamjuree" font-weight="700" font-size="20" fill="#1B2A3A">DBIS</text>
+          </svg>
+          <span class="venn-label venn-l1">ธุรกิจ</span>
+          <span class="venn-label venn-l2">สารสนเทศ</span>
+          <span class="venn-label venn-l3">AI ประยุกต์</span>
+        </div>
+        <p class="hero-card-caption">ทุกวิชาใน DBIS ถูกออกแบบให้อยู่ในพื้นที่ทับซ้อนของสามศาสตร์นี้</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="tickerTrack">
+      <span>Business Analytics</span><span>ERP & Digital Process</span><span>Data Visualization</span><span>Applied AI</span><span>Digital Marketing</span><span>Information Systems Design</span><span>Cloud & Automation</span><span>Business Intelligence</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div data-reveal>
+        <span class="eyebrow">เกี่ยวกับสาขา</span>
+        <h2 style="margin-top:16px;">DBIS ไม่ใช่สาขาไอที และไม่ใช่สาขาบริหารธุรกิจแบบเดิม</h2>
+        <p style="margin-top:16px;color:var(--ink-soft);">เราออกแบบหลักสูตรจากคำถามเดียว: เมื่อทุกธุรกิจต้องใช้ข้อมูลและระบบดิจิทัลในการแข่งขัน ใครจะเป็นคนออกแบบ เชื่อมต่อ และตัดสินใจจากระบบเหล่านั้น — DBIS จึงวางรากฐานสามด้านไปพร้อมกัน แทนที่จะแยกเรียนทีละด้าน</p>
+        <div class="pillars">
+          <div class="pillar-row"><span class="pillar-dot" style="background:var(--blue-300);"></span><div><h4>ธุรกิจ (Business)</h4><p>เข้าใจกระบวนการ การเงิน และการตัดสินใจเชิงกลยุทธ์ขององค์กร</p></div></div>
+          <div class="pillar-row"><span class="pillar-dot" style="background:var(--blue-500);"></span><div><h4>ระบบสารสนเทศ (Information Systems)</h4><p>ออกแบบ พัฒนา และดูแลระบบที่เชื่อมข้อมูลทั้งองค์กรเข้าด้วยกัน</p></div></div>
+          <div class="pillar-row"><span class="pillar-dot" style="background:#8FCFC0;"></span><div><h4>ปัญญาประดิษฐ์ประยุกต์ (Applied AI)</h4><p>ใช้เครื่องมือ AI และการวิเคราะห์ข้อมูลช่วยแก้ปัญหาทางธุรกิจจริง</p></div></div>
+        </div>
+      </div>
+      <div data-reveal>
+        <svg viewBox="0 0 480 380" role="img" aria-label="แผนภาพระบบธุรกิจดิจิทัลที่เชื่อมโยงกัน">
+          <rect x="0" y="0" width="480" height="380" rx="24" fill="var(--blue-050)"/>
+          <g stroke="var(--blue-300)" stroke-width="1.4" fill="none" opacity="0.9">
+            <path d="M90 90 L240 60 L390 100"/>
+            <path d="M90 90 L120 230"/>
+            <path d="M240 60 L240 190"/>
+            <path d="M390 100 L360 240"/>
+            <path d="M120 230 L240 190 L360 240"/>
+            <path d="M120 230 L200 320"/>
+            <path d="M360 240 L280 320"/>
+            <path d="M240 190 L240 300"/>
+          </g>
+          <g>
+            <circle cx="90" cy="90" r="16" fill="var(--white)" stroke="var(--blue-500)" stroke-width="2"/>
+            <circle cx="240" cy="60" r="16" fill="var(--white)" stroke="var(--blue-500)" stroke-width="2"/>
+            <circle cx="390" cy="100" r="16" fill="var(--white)" stroke="var(--blue-500)" stroke-width="2"/>
+            <circle cx="240" cy="190" r="22" fill="var(--blue-500)"/>
+            <circle cx="120" cy="230" r="16" fill="var(--white)" stroke="var(--blue-500)" stroke-width="2"/>
+            <circle cx="360" cy="240" r="16" fill="var(--white)" stroke="var(--blue-500)" stroke-width="2"/>
+            <circle cx="200" cy="320" r="14" fill="var(--white)" stroke="#8FCFC0" stroke-width="2"/>
+            <circle cx="280" cy="320" r="14" fill="var(--white)" stroke="#8FCFC0" stroke-width="2"/>
+            <circle cx="240" cy="300" r="14" fill="var(--white)" stroke="#8FCFC0" stroke-width="2"/>
+          </g>
+          <text x="240" y="195" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#fff">CORE</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="soft-band">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">ทำไมต้อง DBIS</span>
+        <h2>หลักสูตรที่ออกแบบให้ใช้งานได้จริงตั้งแต่วันแรกที่ทำงาน</h2>
+        <p>ไม่ใช่แค่ทฤษฎี แต่คือทักษะที่องค์กรต้องการตัวจริงในยุคที่ทุกกระบวนการธุรกิจย้ายขึ้นระบบดิจิทัล</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card" data-reveal>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 19v-6"/><path d="M12 19V7"/><path d="M17 19v-10"/></svg></div>
+          <h3>วิเคราะห์ข้อมูลธุรกิจ</h3>
+          <p>อ่านตัวเลข แปลงข้อมูลดิบให้เป็นข้อเสนอแนะเชิงกลยุทธ์ที่ผู้บริหารใช้ตัดสินใจได้จริง</p>
+        </div>
+        <div class="feature-card" data-reveal>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg></div>
+          <h3>ออกแบบระบบสารสนเทศ</h3>
+          <p>เข้าใจสถาปัตยกรรมระบบองค์กร ตั้งแต่ฐานข้อมูลไปจนถึงการเชื่อมต่อระหว่างระบบงาน</p>
+        </div>
+        <div class="feature-card" data-reveal>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></div>
+          <h3>ใช้ AI แก้ปัญหาธุรกิจ</h3>
+          <p>ลงมือใช้เครื่องมือ AI จริงในการพยากรณ์ ทำระบบแนะนำ และทำงานอัตโนมัติ</p>
+        </div>
+        <div class="feature-card" data-reveal>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+          <h3>ฝึกงานกับสถานประกอบการจริง</h3>
+          <p>ทำโปรเจกต์ร่วมกับองค์กรพันธมิตร นำโจทย์จริงกลับมาแก้ในห้องเรียน</p>
+        </div>
+        <div class="feature-card" data-reveal>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <h3>พื้นฐานบัญชี-การจัดการ</h3>
+          <p>ต่อยอดจากจุดแข็งของคณะการบัญชีและการจัดการ เข้าใจธุรกิจรอบด้าน ไม่ใช่แค่ฝั่งเทคนิค</p>
+        </div>
+        <div class="feature-card" data-reveal>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4H4zM4 10h10v10H4zM16 10h4v10h-4z"/></svg></div>
+          <h3>พร้อมสร้างธุรกิจของตัวเอง</h3>
+          <p>เรียนรู้การวางระบบหลังบ้านให้ธุรกิจดิจิทัล ไม่ว่าจะทำงานองค์กรหรือเป็นผู้ประกอบการ</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURRICULUM -->
+  <section id="curriculum">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">โครงสร้างหลักสูตร</span>
+        <h2>เส้นทาง 4 ปี จากพื้นฐานสู่การลงมือทำจริง</h2>
+        <p>แต่ละชั้นปีถูกออกแบบให้ต่อยอดจากปีก่อนหน้า ปิดท้ายด้วยโปรเจกต์และการฝึกงานกับสถานประกอบการ</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item" data-reveal>
+          <div class="tl-num"><strong>01</strong>ปี</div>
+          <h4>พื้นฐานธุรกิจและดิจิทัล</h4>
+          <ul>
+            <li>หลักการบัญชีและการจัดการ</li>
+            <li>พื้นฐานการเขียนโปรแกรม</li>
+            <li>คณิตศาสตร์และสถิติธุรกิจ</li>
+          </ul>
+        </div>
+        <div class="tl-item" data-reveal>
+          <div class="tl-num"><strong>02</strong>ปี</div>
+          <h4>ระบบสารสนเทศธุรกิจ</h4>
+          <ul>
+            <li>ฐานข้อมูลและการออกแบบระบบ</li>
+            <li>กระบวนการทางธุรกิจดิจิทัล</li>
+            <li>การวิเคราะห์และแสดงผลข้อมูล</li>
+          </ul>
+        </div>
+        <div class="tl-item" data-reveal>
+          <div class="tl-num"><strong>03</strong>ปี</div>
+          <h4>AI ประยุกต์และโปรเจกต์</h4>
+          <ul>
+            <li>ปัญญาประดิษฐ์เพื่อธุรกิจ</li>
+            <li>ระบบอัตโนมัติและระบบแนะนำ</li>
+            <li>โปรเจกต์ร่วมกับองค์กรพันธมิตร</li>
+          </ul>
+        </div>
+        <div class="tl-item" data-reveal>
+          <div class="tl-num"><strong>04</strong>ปี</div>
+          <h4>ฝึกงานและสหกิจศึกษา</h4>
+          <ul>
+            <li>ฝึกปฏิบัติงานในสถานประกอบการ</li>
+            <li>โครงงานพิเศษ (Senior Project)</li>
+            <li>เตรียมความพร้อมสู่การทำงาน</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREERS -->
+  <section id="careers" class="soft-band">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">เส้นทางอาชีพ</span>
+        <h2>จบแล้วไปทำอะไรได้บ้าง</h2>
+        <p>ทักษะสามด้านของ DBIS เปิดทางให้เลือกสายงานได้กว้าง ทั้งฝั่งธุรกิจ เทคโนโลยี และข้อมูล</p>
+      </div>
+      <div class="career-scroller">
+        <div class="career-card" data-reveal><span class="tag">Business</span><h3>Business Analyst</h3><p>เชื่อมโยงความต้องการทางธุรกิจกับทีมพัฒนาระบบ</p></div>
+        <div class="career-card" data-reveal><span class="tag">Data</span><h3>Data / BI Analyst</h3><p>วิเคราะห์ข้อมูลและสร้างแดชบอร์ดสนับสนุนการตัดสินใจ</p></div>
+        <div class="career-card" data-reveal><span class="tag">Systems</span><h3>Information Systems Officer</h3><p>ดูแลและพัฒนาระบบสารสนเทศขององค์กร</p></div>
+        <div class="career-card" data-reveal><span class="tag">Digital</span><h3>Digital Marketing / E-commerce</h3><p>วางกลยุทธ์และวัดผลการตลาดดิจิทัลด้วยข้อมูล</p></div>
+        <div class="career-card" data-reveal><span class="tag">AI</span><h3>AI Solutions / Automation</h3><p>นำเครื่องมือ AI มาปรับใช้แก้ปัญหากระบวนการธุรกิจ</p></div>
+        <div class="career-card" data-reveal><span class="tag">Founder</span><h3>ผู้ประกอบการดิจิทัล</h3><p>วางระบบหลังบ้านและข้อมูลให้ธุรกิจของตัวเอง</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="highlights">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">จุดเด่นหลักสูตร</span>
+        <h2>ตัวเลขและข้อมูลสำคัญของสาขา</h2>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-card" data-reveal><strong>3</strong><span>เสาหลักบูรณาการ: ธุรกิจ · สารสนเทศ · AI</span></div>
+        <div class="stat-card" data-reveal><strong>4 ปี</strong><span>หลักสูตรปริญญาตรี พร้อมฝึกงาน/สหกิจศึกษา</span></div>
+        <div class="stat-card" data-reveal><strong>[ใส่จำนวน]</strong><span>องค์กรพันธมิตรรับนักศึกษาฝึกงาน</span></div>
+        <div class="stat-card" data-reveal><strong>[ใส่ตัวเลข]</strong><span>อัตราการมีงานทำของบัณฑิต</span></div>
+      </div>
+      <p class="stats-note">* ช่องที่มีเครื่องหมาย [ ] เป็นตำแหน่งสำหรับใส่ข้อมูลจริงของสาขา ก่อนเผยแพร่</p>
+    </div>
+  </section>
+
+  <!-- ADMISSIONS -->
+  <section id="admissions" class="soft-band">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">การรับสมัคร</span>
+        <h2>ขั้นตอนสมัครเข้าศึกษา</h2>
+        <p>ติดตามรอบรับสมัครและคุณสมบัติผู้สมัครได้ที่ระบบรับสมัครของมหาวิทยาลัยมหาสารคาม</p>
+      </div>
+      <div class="admit-grid">
+        <div class="admit-card" data-reveal><span class="step">STEP 01</span><h4>ตรวจสอบรอบรับสมัคร</h4><p>ดูปฏิทินและรอบ TCAS ที่เปิดรับสาขา DBIS</p></div>
+        <div class="admit-card" data-reveal><span class="step">STEP 02</span><h4>เตรียมคุณสมบัติ</h4><p>ตรวจสอบเกรดเฉลี่ยและเอกสารตามประกาศของคณะ</p></div>
+        <div class="admit-card" data-reveal><span class="step">STEP 03</span><h4>สมัครผ่านระบบ</h4><p>กรอกใบสมัครออนไลน์ผ่านระบบรับสมัครของมหาวิทยาลัย</p></div>
+        <div class="admit-card" data-reveal><span class="step">STEP 04</span><h4>ยืนยันสิทธิ์</h4><p>รอประกาศผลและยืนยันสิทธิ์ตามกำหนดการ</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / CTA -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta-panel" data-reveal>
+        <div>
+          <h2>สนใจสาขา DBIS?</h2>
+          <p>ฝากข้อมูลไว้หรือติดต่อคณะการบัญชีและการจัดการ มหาวิทยาลัยมหาสารคาม เพื่อพูดคุยเรื่องหลักสูตรและการรับสมัครเพิ่มเติม</p>
+          <div style="margin-top:26px;display:flex;gap:14px;flex-wrap:wrap;">
+            <a href="#" class="btn btn-primary">ติดต่อสาขา DBIS</a>
+            <a href="#" class="btn btn-ghost" style="background:transparent;border-color:rgba(255,255,255,.5);color:#fff;">ดาวน์โหลดโบรชัวร์</a>
+          </div>
+        </div>
+        <div class="cta-form">
+          <div class="row"><span>คณะ</span><span>การบัญชีและการจัดการ</span></div>
+          <div class="row"><span>มหาวิทยาลัย</span><span>มหาวิทยาลัยมหาสารคาม</span></div>
+          <div class="row"><span>อีเมล</span><span>[ใส่อีเมลสาขา]</span></div>
+          <div class="row"><span>โทรศัพท์</span><span>[ใส่เบอร์ติดต่อ]</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <span class="logo-badge"><img src="assets/dbis-logo.jpg" alt="ตราสัญลักษณ์สาขา DBIS"></span>
+          <span>DBIS</span>
+        </a>
+        <p>สาขาวิชาระบบธุรกิจดิจิทัลและสารสนเทศ คณะการบัญชีและการจัดการ มหาวิทยาลัยมหาสารคาม</p>
+      </div>
+      <div class="footer-col">
+        <h5>หลักสูตร</h5>
+        <ul>
+          <li><a href="#about">เกี่ยวกับ DBIS</a></li>
+          <li><a href="#curriculum">โครงสร้างหลักสูตร</a></li>
+          <li><a href="#careers">เส้นทางอาชีพ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>ผู้สนใจสมัคร</h5>
+        <ul>
+          <li><a href="#admissions">ขั้นตอนการสมัคร</a></li>
+          <li><a href="#contact">ติดต่อสาขา</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>คณะ / มหาวิทยาลัย</h5>
+        <ul>
+          <li><a href="#">คณะการบัญชีและการจัดการ</a></li>
+          <li><a href="#">มหาวิทยาลัยมหาสารคาม</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DBIS · คณะการบัญชีและการจัดการ มหาวิทยาลัยมหาสารคาม</span>
+      <span>ออกแบบและพัฒนาโดยนักศึกษา DBIS</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // ticker duplicate for seamless loop
+  const track = document.getElementById('tickerTrack');
+  track.innerHTML += track.innerHTML;
+
+  // reveal on scroll
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduceMotion){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:0.15});
+    document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+  } else {
+    document.querySelectorAll('[data-reveal]').forEach(el=>el.classList.add('in'));
+  }
+
+  // network canvas in hero
+  const canvas = document.getElementById('netCanvas');
+  const ctx = canvas.getContext('2d');
+  let w,h,nodes;
+  function resize(){
+    const hero = canvas.parentElement;
+    w = canvas.width = hero.offsetWidth;
+    h = canvas.height = hero.offsetHeight;
+  }
+  function initNodes(){
+    const count = Math.max(18, Math.floor(w/70));
+    nodes = Array.from({length:count},()=>({
+      x:Math.random()*w, y:Math.random()*h,
+      vx:(Math.random()-0.5)*0.25, vy:(Math.random()-0.5)*0.25
+    }));
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    for(const n of nodes){
+      n.x += n.vx; n.y += n.vy;
+      if(n.x<0||n.x>w) n.vx*=-1;
+      if(n.y<0||n.y>h) n.vy*=-1;
+    }
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const a=nodes[i], b=nodes[j];
+        const dx=a.x-b.x, dy=a.y-b.y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<150){
+          ctx.strokeStyle = `rgba(111,179,234,${1-dist/150})`;
+          ctx.lineWidth=1;
+          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+        }
+      }
+    }
+    for(const n of nodes){
+      ctx.fillStyle='#A4D4F5';
+      ctx.beginPath(); ctx.arc(n.x,n.y,2.4,0,Math.PI*2); ctx.fill();
+    }
+    if(!reduceMotion) requestAnimationFrame(draw);
+  }
+  resize(); initNodes();
+  if(!reduceMotion){ draw(); } else {
+    ctx.fillStyle='#A4D4F5';
+    nodes.forEach(n=>{ctx.beginPath();ctx.arc(n.x,n.y,2.4,0,Math.PI*2);ctx.fill();});
+  }
+  window.addEventListener('resize', ()=>{ resize(); initNodes(); if(reduceMotion){ ctx.clearRect(0,0,w,h); ctx.fillStyle='#A4D4F5'; nodes.forEach(n=>{ctx.beginPath();ctx.arc(n.x,n.y,2.4,0,Math.PI*2);ctx.fill();}); } });
+</script>
+</body>
+</html>
